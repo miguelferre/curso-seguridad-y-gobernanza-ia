@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Fichas de métricas para monitorizar modelos de IA en producción: fórmula, lectura, ejemplo calculado y trampa típica."><meta property="og:title" content="Atlas de métricas de monitorización"><meta property="og:description" content="Fichas de métricas para monitorizar modelos de IA en producción: fórmula, lectura, ejemplo calculado y trampa típica."><meta property="og:type" content="website"><meta property="og:url" content="https://miguelferre.github.io/curso-seguridad-y-gobernanza-ia/atlas.html"><meta property="og:locale" content="es_ES"><meta property="og:image" content="https://miguelferre.github.io/curso-seguridad-y-gobernanza-ia/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Portada del curso Seguridad y gobernanza de la IA"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect x='8' y='8' width='240' height='240' rx='48' fill='%235B45B8'/%3E%3Cpath d='M68 52h120v88l-60 70-60-70z' fill='%23ECE8FA'/%3E%3Cpath fill='%235B45B8' d='M90 84h18v58H90zM114 142l24-58h16l24 58h-18l-4-11h-20l-4 11zm27-25h10l-5-15z'/%3E%3C/svg%3E" type="image/svg+xml"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Atlas de métricas de monitorización</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,6 +158,8 @@ aside.sources ul{margin:0;padding-left:1.1rem}
 aside.sources a{overflow-wrap:anywhere}
 .nohits{display:none;padding:2rem;text-align:center;color:var(--muted);border:1px dashed var(--rule-strong);border-radius:10px}
 body.filtering .nohits.show{display:block}
+/* Al buscar, la intro se oculta para que el primer resultado quede a la vista. */
+body.filtering .hero,body.filtering .mon-lead{display:none}
 .chuleta td:first-child{white-space:nowrap}
 footer.end{color:var(--faint);font-size:.8rem;border-top:1px solid var(--rule);padding-top:1rem;margin-top:3rem}
 @media (max-width:560px){ article.metric,article.concept{padding:1rem} .topbar .brand{display:none} }
@@ -176,7 +178,7 @@ article h4 .en{white-space:normal}
 <nav class="toc" id="toc" aria-label="Índice"><ol id="tocl"></ol></nav>
 <main id="main">
 <div class="hero" id="inicio">
-  <p class="eyebrow">Material del curso Seguridad de la IA · métricas de monitorización</p>
+  <p class="eyebrow">Material del curso Seguridad y gobernanza de la IA · métricas de monitorización</p>
   <h1>Atlas de métricas de monitorización</h1>
   <p class="sub">Todas las métricas de los monitores de un modelo en producción, explicadas desde cero: qué miden, su fórmula, cómo se leen, un ejemplo calculado a mano, la trampa típica y cómo decirlo en inglés. Con los conceptos y la estadística que hacen falta para defender cada número.</p>
   <div class="monmap" id="monmap"></div>
@@ -6100,7 +6102,7 @@ article h4 .en{white-space:normal}
     </tbody>
   </table></div>
 </section>
-<footer class="end">Documento de estudio personal. Definiciones contrastadas con la literatura citada al pie de cada sección. Consultado en septiembre de 2026.</footer>
+<footer class="end">Documento de estudio personal. Definiciones contrastadas con la literatura citada al pie de cada sección. Consultado en septiembre de 2026. Atlas de <a href="https://miguelferre.github.io/">Miguel Ferreiro García</a>.</footer>
 </main>
 </div>
 
@@ -6162,10 +6164,13 @@ article h4 .en{white-space:normal}
   function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
   var idx=arts.map(function(a){ var h=a.querySelector('header'); return norm((a.dataset.search||'')+' '+(h?h.textContent:'')+' '+(a.querySelector('.what')||{}).textContent); });
   var ridx=rows.map(function(r){ return norm(r.textContent); });
+  var yAntes=0;
+  function ir(y){ window.scrollTo({top:y,behavior:'instant'}); }
   function run(){
-    var v=norm(q.value.trim());
+    var v=norm(q.value.trim()), antes=document.body.classList.contains('filtering');
+    if(v&&!antes) yAntes=window.scrollY;
     document.body.classList.toggle('filtering',!!v);
-    if(!v){ arts.forEach(function(a){a.hidden=false}); rows.forEach(function(r){r.hidden=false}); sections.forEach(function(s){s.hidden=false; [].forEach.call(s.querySelectorAll('.prose,h3.group,aside.sources'),function(x){x.hidden=false});}); qc.textContent=''; nohits.classList.remove('show'); return; }
+    if(!v){ arts.forEach(function(a){a.hidden=false}); rows.forEach(function(r){r.hidden=false}); sections.forEach(function(s){s.hidden=false; [].forEach.call(s.querySelectorAll('.prose,h3.group,aside.sources'),function(x){x.hidden=false});}); qc.textContent=''; nohits.classList.remove('show'); if(antes) ir(yAntes); return; }
     var terms=v.split(/\s+/), n=0;
     arts.forEach(function(a,i){ var ok=terms.every(function(t){return idx[i].indexOf(t)>-1}); a.hidden=!ok; if(ok) n++; });
     rows.forEach(function(r,i){ r.hidden=!terms.every(function(t){return ridx[i].indexOf(t)>-1}); });
@@ -6174,6 +6179,7 @@ article h4 .en{white-space:normal}
       s.hidden=!vis; [].forEach.call(s.querySelectorAll('.prose,h3.group,aside.sources'),function(x){x.hidden=true});
     });
     qc.textContent=n+(n===1?' ficha':' fichas'); nohits.classList.toggle('show',n===0);
+    ir(0);
   }
   q.addEventListener('input',run);
   document.addEventListener('keydown',function(e){ if(e.key==='/' && document.activeElement!==q){ e.preventDefault(); q.focus(); } if(e.key==='Escape' && document.activeElement===q){ q.value=''; run(); } });

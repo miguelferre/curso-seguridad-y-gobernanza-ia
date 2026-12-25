@@ -7,6 +7,8 @@ con permiso de CAIS. Añade ejemplos propios, sobre todo de sanidad, y un módul
 monitorización de modelos en producción con [Vigía](https://github.com/miguelferre/vigia)
 como laboratorio.
 
+**Web:** <https://miguelferre.github.io/curso-seguridad-y-gobernanza-ia/>
+
 > **Reproduced with permission of Center for AI Safety, Inc.** CAIS no respalda este
 > curso ni tiene relación con él. Detalle en [Atribución y licencias](#atribución-y-licencias).
 
@@ -48,7 +50,7 @@ etiqueta «Atlas» de cada lección lleva a él.
 
 ## Cómo se usa
 
-1. Descarga [`docs/index.html`](docs/index.html). Es el curso entero en un solo fichero.
+1. Entra en la [web publicada](https://miguelferre.github.io/curso-seguridad-y-gobernanza-ia/). Para usarlo en local, descarga [`docs/index.html`](docs/index.html): es el curso entero en un solo fichero.
 2. Ábrelo con un navegador actual (Chrome, Edge, Firefox o Safari).
 3. Elige una lección en el índice. Cada lección tiene tres pestañas: Teoría, Práctica y Test.
 
@@ -83,7 +85,8 @@ python build/construir.py
 ```
 
 La orden une `app/` (carcasa), `contenido/` (lecciones y tests) y `widgets/` en
-`dist/curso.html` y deja una copia en `docs/index.html`, con el Atlas al lado. Comprobaciones antes de publicar
+`dist/curso.html` y deja una copia en `docs/index.html`, con el Atlas y la imagen para
+compartir al lado. Comprobaciones antes de publicar
 un cambio (todas deben salir sin avisos):
 
 ```
@@ -108,7 +111,7 @@ atlas/        Atlas de métricas (fuente de docs/atlas.html)
 build/        construcción y comprobaciones
 diseno/       hoja de estilos de referencia
 inventario/   índice de las fuentes (secciones del libro y lecciones del curso)
-docs/         el curso compilado (index.html)
+docs/         lo que se publica: index.html, atlas.html y og.png
 ```
 
 ## Atribución y licencias
@@ -132,4 +135,4 @@ Texto completo en [`LICENSE`](LICENSE). Permiso de CAIS y avisos de terceros en
 
 ## Autor
 
-Miguel Ferreiro García. Errores y sugerencias: abre un issue en este repositorio.
+[Miguel Ferreiro García](https://miguelferre.github.io/). Errores y sugerencias: abre un issue en este repositorio.

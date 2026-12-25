@@ -170,6 +170,13 @@ def main():
                 shutil.copyfile(atlas, destino)
         else:
             avisos.append("falta atlas/atlas.html: la etiqueta «Atlas» no lleva a ningún sitio")
+        # Imagen para compartir: solo la usan las etiquetas og:image de la web
+        # publicada. El curso funciona igual como fichero único sin ella.
+        imagen = RAIZ / "app" / "og.png"
+        if imagen.exists():
+            shutil.copyfile(imagen, docs.parent / imagen.name)
+        else:
+            avisos.append("falta app/og.png")
 
     total = sum(len(m["lecciones"]) for m in indice["modulos"])
     print(f"Modulos: {len(indice['modulos'])}, lecciones en el indice: {total}")

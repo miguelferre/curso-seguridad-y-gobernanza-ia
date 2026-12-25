@@ -172,7 +172,7 @@ function vistaIndice(){
   LIST.some(function(i){if(avail(i.id)&&!completa(i.id)){sig=i;return true}});
   if(!sig) LIST.some(function(i){if(avail(i.id)){sig=i;return true}});
   var due=vencidas().length, empezado=Object.keys(state.teoria).length||Object.keys(state.notas).length;
-  var h='<div class="hero"><p class="eyebrow">Curso en español</p><h1>Seguridad de la IA</h1>'+
+  var h='<div class="hero"><p class="eyebrow">Curso en español</p><h1>Seguridad y gobernanza de la IA</h1>'+
     '<p class="sub">Riesgo, robustez, monitorización, alineamiento y gobernanza, con fórmulas, ejercicios y tests que se corrigen solos.</p></div>'+
     '<div class="total"><p><b>'+comp+' de '+LIST.length+'</b> lecciones completas (teoría, práctica y test aprobado). Disponibles ahora: '+disp+'.</p>'+barra(comp,LIST.length)+
     '<div class="actions">'+(sig?'<a class="btn primary" href="#/'+sig.id+'">'+(empezado?"Continuar: ":"Empezar: ")+esc(sig.l.titulo)+'</a>':"")+
@@ -188,7 +188,7 @@ function vistaIndice(){
     });
     h+='</ul></section>';
   });
-  return h+'<footer class="end">Uso privado. Progreso guardado en este navegador; expórtalo desde Progreso para tener copia.</footer>';
+  return h+'<footer class="end">Progreso guardado en este navegador; expórtalo desde Progreso para tener copia.</footer>';
 }
 function hrefParte(id,k){return "#/"+id+(k==="teoria"?"":"/"+k)}
 function pagerLecciones(it){
@@ -507,7 +507,7 @@ function mostrarParte(id,parte){
   if(parte==="practica"&&!(EJ[id]||[]).length&&!state.practica[id]){
     state.practica[id]={_:Date.now()}; anotar(id,"ejercicio","práctica vista (sin ejercicios)"); pintarMarcas();
   }
-  var it=BYID[id]; document.title=it.l.titulo+" · "+PARTES.filter(function(x){return x[0]===parte})[0][1]+" · Seguridad de la IA";
+  var it=BYID[id]; document.title=it.l.titulo+" · "+PARTES.filter(function(x){return x[0]===parte})[0][1]+" · Seguridad y gobernanza de la IA";
   p.setAttribute("tabindex","-1"); try{p.focus({preventScroll:true})}catch(e){}
   if(pendAnchor){
     var el=document.getElementById(pendAnchor); pendAnchor=null;
@@ -558,7 +558,7 @@ function cerrarToc(){
   var b=$("#tocbtn"); if(b) b.setAttribute("aria-expanded","false");
 }
 function render(){
-  var h=(location.hash||"").replace(/^#\/?/,"").replace(/\/+$/,""), main=$("#contenido"), titulo="Seguridad de la IA";
+  var h=(location.hash||"").replace(/^#\/?/,"").replace(/\/+$/,""), main=$("#contenido"), titulo="Seguridad y gobernanza de la IA";
   var ml=/^(m\d\d\/l\d\d)(?:\/(practica|test))?$/.exec(h);
   if(ml){
     var id=ml[1], parte=ml[2]||"teoria";
