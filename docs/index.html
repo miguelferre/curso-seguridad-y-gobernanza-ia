@@ -295,6 +295,140 @@ footer.end{color:var(--faint);font-size:.8rem;border-top:1px solid var(--rule);p
 /* En móvil, una tabla de hasta tres columnas cabe con texto partido: sin ancho mínimo ni scroll. */
 @media (max-width:560px){.tw table:not(:has(tr > :nth-child(4))){min-width:0}}
 
+/* ---------- acabado (diciembre de 2026) ---------- */
+h1,h2,h3{text-wrap:balance}
+p,li,dd,figcaption{text-wrap:pretty}
+a,button,summary,.opt{transition:background-color .06s,border-color .06s,color .06s}
+a:hover,button:hover,summary:hover,.opt:hover{transition-duration:.08s}
+
+/* barra superior: a plomo con el contenido */
+.topbar{padding-inline:max(16px,calc((100% - 78rem)/2 + 16px))}
+@media (min-width:431px){.topbar .brand{font-size:1.12rem}}
+.topnav a{font-size:.95rem;padding:.45rem .75rem}
+.topnav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--accent);border-radius:6px 6px 0 0}
+
+/* índice lateral: en escritorio las tres secciones ya están arriba */
+nav.toc details summary{color:var(--ink);padding-block:.38rem}
+nav.toc .n{color:var(--muted);font-variant-numeric:tabular-nums}
+@media (min-width:1000px){nav.toc .quick{display:none}nav.toc{border-right:1px solid var(--rule);padding-right:1rem}}
+
+/* portada */
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.04}
+.hero .sub{margin-bottom:0;font-size:1.15rem;line-height:1.5}
+main:has(.modulos){max-width:none}
+main:has(.modulos) .hero{border-bottom:0;padding-bottom:0;margin-bottom:1.5rem}
+.total{padding:1.25rem 1.35rem 1.35rem}
+.total p b{font:700 1.7rem/1 var(--cond);color:var(--ink);margin-right:.25rem;font-variant-numeric:tabular-nums}
+.mapa{display:flex;gap:7px;margin:.9rem 0 1.15rem}
+.mapa span{display:flex;gap:2px;flex:var(--n) 1 0;min-width:0}
+.mapa i{flex:1;height:1.5rem;border-radius:2px;background:color-mix(in srgb,var(--c) 24%,var(--surface))}
+.mapa i[data-n="1"]{background:linear-gradient(to top,var(--c) 33%,color-mix(in srgb,var(--c) 24%,var(--surface)) 0)}
+.mapa i[data-n="2"]{background:linear-gradient(to top,var(--c) 67%,color-mix(in srgb,var(--c) 24%,var(--surface)) 0)}
+.mapa i[data-n="3"]{background:var(--c)}
+.total .btn{font-size:1rem;padding:.6rem 1rem;text-wrap:balance}
+
+.modulos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1rem}
+.modulo{margin:0;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--c);border-radius:8px;padding:1.05rem 1.15rem .55rem}
+.modulo h2{font-size:1.5rem;line-height:1.12;margin:.15rem 0 .35rem}
+.modulo .st{font-size:.74rem;color:var(--muted)}
+.modulo .progbar{height:.3rem;margin:.6rem 0 0}
+.modulo .progbar,.total .progbar,.cuenta .progbar{background:color-mix(in srgb,var(--c,var(--accent)) 18%,var(--surface))}
+.lecs{margin-top:.35rem}
+.lecs li{position:relative;align-items:center;gap:.4rem .75rem;padding:.55rem .5rem;margin-inline:-.5rem;border-radius:6px}
+.lecs li:not(:last-child){border-bottom-color:var(--rule);border-radius:0}
+.lecs li:hover{background:color-mix(in srgb,var(--c) 9%,var(--surface))}
+.lecs .t{flex:1 1 11.5rem;line-height:1.35}
+.lecs a{color:var(--ink);text-decoration:none}
+.lecs a::after{content:"";position:absolute;inset:0;border-radius:6px}
+.lecs a:focus-visible{outline:none}
+.lecs a:focus-visible::after{outline:2px solid var(--accent);outline-offset:-2px}
+.lecs li:hover a{color:var(--accent-ink)}
+.lecs .chips{flex:none;flex-wrap:nowrap;align-items:center;gap:.6rem}
+.min{font:500 .78rem/1 var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* lección */
+.leccion h3{font:700 1.45rem/1.2 var(--cond);margin:2.4rem 0 .65rem}
+.leccion .ejercicio h3,.leccion .laboratorio h3,.leccion .notebook h3,.leccion [data-widget] h3{font:600 1.15rem/1.3 var(--cond);margin:0 0 .5rem}
+.leccion [data-parte]>h3:first-child{margin-top:0}
+.label{font-size:.74rem;margin-bottom:.65rem}
+.example,.trap,.resumen,.objetivos,.ejercicio{padding:1.1rem 1.25rem;margin-bottom:1.25rem;font-size:1rem}
+.resumen,.objetivos{line-height:1.6}
+.resumen{border-color:color-mix(in srgb,var(--accent) 28%,var(--surface))}
+/* Las figuras tienen un ancho máximo propio: se centran en su caja. */
+.leccion [data-parte] svg[style*="max-width"]{margin-inline:auto!important}
+.tabs{gap:.4rem;margin-bottom:1.75rem}
+.tabs a{font-size:1.08rem;padding:.75rem 1.25rem}
+.leccion th{background:var(--code-bg);color:var(--ink)}
+.pager a{padding:.85rem 1rem;font-weight:500}
+.pager small{margin-bottom:.2rem;color:var(--muted)}
+
+/* test */
+.test{margin-top:0;padding-top:0;border-top:0}
+.test h2{margin:0 0 .35rem}
+.cuenta{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1rem;margin:0 0 1.25rem}
+.cuenta p{margin:0;font:500 .82rem/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.cuenta .progbar{height:.45rem;margin:0}
+.cuenta .progbar>i{transition:width .16s}
+.q{padding:1.25rem 1.35rem 1.2rem;margin-bottom:1.25rem}
+.q .qn{display:block;font-size:.76rem;letter-spacing:.06em;margin:0 0 .35rem}
+.q legend{font-size:1.1rem;line-height:1.4;margin-bottom:.85rem;text-wrap:pretty}
+.opt{padding:.65rem .85rem;margin-bottom:.45rem;border-color:var(--rule-strong)}
+.opt span{flex:1}
+.opt:not(.ok,.bad):has(input:not(:disabled)):hover{border-color:var(--accent);background:var(--say-bg)}
+.opt:not(.ok,.bad):has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt:has(input:disabled){cursor:default}
+.opt.ok{border-color:var(--ex);box-shadow:inset 0 0 0 1px var(--ex)}
+.opt.bad{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.opt.ok::after,.opt.bad::after{font:700 1rem/1.6 var(--sans)}
+.opt.ok::after{content:"\2713" / "";color:var(--ex)}
+.opt.bad::after{content:"\2715" / "";color:var(--bad)}
+.q .actions{margin-top:.9rem}
+.q:has(input:checked) [data-act="check"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+
+/* progreso */
+.cajas{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.cajas.cinco{grid-template-columns:repeat(5,1fr)}
+.cajas div{padding:.85rem 1rem}
+.cajas b{font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cajas small{display:block;line-height:1.35;color:var(--muted);margin-top:.15rem}
+.pormod td:first-child{font-weight:500;box-shadow:inset 4px 0 0 var(--c);padding-left:1rem}
+.pormod th:not(:first-child),.pormod td:not(:first-child){text-align:right}
+.pormod th:nth-child(2),.pormod td:nth-child(2){min-width:8.5rem}
+.pormod td:nth-child(2){background:linear-gradient(var(--c),var(--c)) .7rem 50%/calc((100% - 4.2rem)*var(--f)) .4rem no-repeat,linear-gradient(color-mix(in srgb,var(--c) 20%,var(--surface)),color-mix(in srgb,var(--c) 20%,var(--surface))) .7rem 50%/calc(100% - 4.2rem) .4rem no-repeat}
+.pormod td{vertical-align:middle}
+
+@media (max-width:560px){
+  .hero .sub{font-size:1.05rem}
+  .mapa{gap:4px}
+  .mapa span{gap:1px}
+  .total .actions{display:grid;grid-template-columns:1fr}
+  .total .btn{text-align:center;line-height:1.3}
+  .modulo{padding:.95rem 1rem .45rem}
+  .lecs .chips{gap:.5rem}
+  .lecs .chip{display:none}
+  .lecs .chip.ok{display:inline-block}
+  .tabs a{flex:1;justify-content:center;font-size:1rem;padding:.7rem .4rem}
+  .example,.trap,.resumen,.objetivos,.ejercicio{padding:1rem}
+  .leccion h3{font-size:1.32rem}
+  .q{padding:1.05rem 1rem 1rem}
+  .cajas{gap:.5rem}
+  .cajas div{padding:.65rem .7rem}
+  .cajas b{font-size:1.5rem}
+  .cajas small{font-size:.66rem;overflow-wrap:normal}
+  .cajas.cinco div{padding:.55rem .3rem;text-align:center}
+  /* Seis columnas no caben: cada módulo pasa a dos líneas con sus rótulos. */
+  .pormod table{min-width:0;display:block}
+  .pormod thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pormod tbody{display:block}
+  .pormod tr{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:.35rem .5rem;padding:.7rem .9rem .75rem 1.1rem;border-bottom:1px solid var(--rule);box-shadow:inset 4px 0 0 var(--c)}
+  .pormod tr:last-child{border-bottom:0}
+  .pormod td,.pormod td:nth-child(2){display:block;padding:0;border:0;min-width:0;background:none;text-align:left!important}
+  .pormod td:first-child{grid-column:1/-1;padding:0;box-shadow:none;font-size:1rem}
+  .pormod td[data-t]::before{content:attr(data-t);display:block;font:500 .68rem/1.3 var(--mono);color:var(--muted)}
+}
+/* Rótulos con el color del módulo: un poco de tinta para llegar a contraste AA. */
+.modulo .mn,.eyebrow{color:color-mix(in srgb,var(--c,var(--accent)) 84%,var(--ink))}
+
 </style>
 </head>
 <body>
@@ -17777,6 +17911,15 @@ function barra(x,total,c){
   var w=total?Math.round(x*100/total):0;
   return '<div class="progbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+x+'" style="--c:'+(c||"var(--accent)")+'"><i style="width:'+w+'%"></i></div>';
 }
+/* Avance del curso entero: una casilla por lección, con el color de su módulo. */
+function mapaCurso(comp){
+  return '<div class="mapa" role="progressbar" aria-label="Lecciones completas" aria-valuemin="0" aria-valuemax="'+LIST.length+'" aria-valuenow="'+comp+'">'+DATA.modulos.map(function(m,mi){
+    return '<span style="--c:'+color(mi)+';--n:'+m.lecciones.length+'">'+m.lecciones.map(function(l){
+      var k=marcas(m.id+"/"+l.id), n=avail(m.id+"/"+l.id)?k.filter(Boolean).length:0;
+      return '<i data-n="'+n+'"></i>';
+    }).join("")+'</span>';
+  }).join("")+'</div>';
+}
 var PARTES=[["teoria","Teoría"],["practica","Práctica"],["test","Test"]];
 function dots3(id){
   var k=marcas(id);
@@ -17827,9 +17970,9 @@ function vistaIndice(){
   var due=vencidas().length, empezado=Object.keys(state.teoria).length||Object.keys(state.notas).length;
   var h='<div class="hero"><p class="eyebrow">Curso en español</p><h1>Seguridad y gobernanza de la IA</h1>'+
     '<p class="sub">Riesgo, robustez, monitorización, alineamiento y gobernanza, con fórmulas, ejercicios y tests que se corrigen solos.</p></div>'+
-    '<div class="total"><p><b>'+comp+' de '+LIST.length+'</b> lecciones completas (teoría, práctica y test aprobado). Disponibles ahora: '+disp+'.</p>'+barra(comp,LIST.length)+
+    '<div class="total"><p><b>'+comp+' de '+LIST.length+'</b> lecciones completas (teoría, práctica y test aprobado). Disponibles ahora: '+disp+'.</p>'+mapaCurso(comp)+
     '<div class="actions">'+(sig?'<a class="btn primary" href="#/'+sig.id+'">'+(empezado?"Continuar: ":"Empezar: ")+esc(sig.l.titulo)+'</a>':"")+
-    '<a class="btn" href="#/repaso">Repaso'+(due?" ("+due+" por hacer)":"")+'</a></div></div>';
+    '<a class="btn" href="#/repaso">Repaso'+(due?" ("+due+" por hacer)":"")+'</a></div></div><div class="modulos">';
   DATA.modulos.forEach(function(m,mi){
     var r=resumenModulo(mi);
     h+='<section class="modulo" style="--c:'+color(mi)+'"><span class="mn">Módulo '+num2(m.id)+'</span><h2>'+esc(m.titulo)+'</h2>'+
@@ -17837,11 +17980,11 @@ function vistaIndice(){
     m.lecciones.forEach(function(l){
       var id=m.id+"/"+l.id;
       h+='<li><span class="t">'+(avail(id)?'<a href="#/'+id+'">'+esc(l.titulo)+'</a>':'<span class="off">'+esc(l.titulo)+'</span>')+
-        '</span><span class="chips"><span class="chip">'+l.minutos+' min</span>'+(l.notebook?'<span class="chip">notebook</span>':"")+chipsLeccion(id)+'</span></li>';
+        '</span><span class="chips"><span class="min">'+l.minutos+' min</span>'+(l.notebook?'<span class="chip">notebook</span>':"")+chipsLeccion(id)+'</span></li>';
     });
     h+='</ul></section>';
   });
-  return h+'<footer class="end">Progreso guardado en este navegador; expórtalo desde Progreso para tener copia.</footer>';
+  return h+'</div><footer class="end">Progreso guardado en este navegador; expórtalo desde Progreso para tener copia.</footer>';
 }
 function hrefParte(id,k){return "#/"+id+(k==="teoria"?"":"/"+k)}
 function pagerLecciones(it){
@@ -17910,14 +18053,14 @@ function vistaProgreso(){
   var media=mediaNotas(LIST.map(function(i){return i.id}));
   var h='<div class="hero"><p class="eyebrow">Tu avance</p><h1 tabindex="-1">Progreso</h1></div>'+
     '<div class="cajas"><div><b>'+comp+' de '+LIST.length+'</b><small>lecciones completas</small></div><div><b>'+Object.keys(dias).length+'</b><small>días de estudio</small></div><div><b>'+(media==null?"-":pct(media))+'</b><small>nota media (mejor)</small></div></div>'+
-    '<h2>Por módulo</h2><div class="tw"><table><thead><tr><th>Módulo</th><th>Completas</th><th>Teoría</th><th>Práctica</th><th>Test</th><th>Nota media</th></tr></thead><tbody>';
+    '<h2>Por módulo</h2><div class="tw pormod"><table><thead><tr><th>Módulo</th><th>Completas</th><th>Teoría</th><th>Práctica</th><th>Test</th><th>Nota media</th></tr></thead><tbody>';
   DATA.modulos.forEach(function(m,mi){
     var r=resumenModulo(mi), nm=mediaNotas(m.lecciones.map(function(l){return m.id+"/"+l.id}));
-    h+='<tr><td>'+num2(m.id)+'. '+esc(m.titulo)+'</td><td>'+r.c+'/'+r.tot+'</td><td>'+r.t+'</td><td>'+r.p+'</td><td>'+r.q+'</td><td>'+(nm==null?"-":pct(nm))+'</td></tr>';
+    h+='<tr style="--c:'+color(mi)+';--f:'+(r.tot?r.c/r.tot:0)+'"><td>'+num2(m.id)+'. '+esc(m.titulo)+'</td><td data-t="Completas">'+r.c+'/'+r.tot+'</td><td data-t="Teoría">'+r.t+'</td><td data-t="Práctica">'+r.p+'</td><td data-t="Test">'+r.q+'</td><td data-t="Nota media">'+(nm==null?"-":pct(nm))+'</td></tr>';
   });
   h+='</tbody></table></div><h2>Diario</h2>'+vistaDiario();
   var cnt=[0,0,0,0,0]; Object.keys(state.leitner).forEach(function(k){var c=state.leitner[k].caja; if(c>=1&&c<=5) cnt[c-1]++});
-  h+='<h2>Cajas de repaso</h2><p class="sub">Cada pregunta contestada sube de caja si aciertas y vuelve a la 1 si fallas. Toca repasarla a los 0, 1, 3, 7 y 14 días.</p><div class="cajas">'+
+  h+='<h2>Cajas de repaso</h2><p class="sub">Cada pregunta contestada sube de caja si aciertas y vuelve a la 1 si fallas. Toca repasarla a los 0, 1, 3, 7 y 14 días.</p><div class="cajas cinco">'+
     cnt.map(function(c,i){return '<div><b>'+c+'</b><small>caja '+(i+1)+'</small></div>'}).join("")+'</div>'+
     '<h2>Registro</h2><p class="sub">El almacenamiento del navegador puede vaciarse: exporta el registro de vez en cuando.</p>'+
     '<p class="acc"><a class="btn primary" href="#/repaso">Ir al repaso ('+vencidas().length+' por hacer)</a> '+
@@ -18031,7 +18174,7 @@ function evaluar(q,r){
 function montarPreguntas(cont,items,modo){
   var repaso=modo==="repaso", res={}, hechas=0, total=items.length;
   var cab=repaso?"":'<p class="sub" style="margin-bottom:1rem">Cada pregunta se corrige con su botón. Al comprobarlas todas verás la nota.</p>';
-  cont.innerHTML=cab+'<p class="chip" data-cnt>0 de '+total+' comprobadas</p><div style="margin-top:1rem">'+
+  cont.innerHTML=cab+'<div class="cuenta"><p data-cnt>0 de '+total+' comprobadas</p>'+barra(0,total)+'</div><div>'+
     items.map(function(it,n){return htmlPregunta(it,n,repaso)}).join("")+'</div><div class="final"></div>';
   typeset(cont);
   function comprobar(card){
@@ -18052,6 +18195,7 @@ function montarPreguntas(cont,items,modo){
     typeset(fb);
     leitner(it.lid,q.id,ev.ok);
     $("[data-cnt]",cont).textContent=hechas+" de "+total+" comprobadas";
+    var pb=$(".cuenta .progbar",cont); if(pb){pb.setAttribute("aria-valuenow",hechas); pb.firstChild.style.width=hechas*100/total+"%"}
     if(hechas===total) terminar();
   }
   function terminar(){

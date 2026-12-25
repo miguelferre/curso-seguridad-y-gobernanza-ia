@@ -124,6 +124,15 @@ function barra(x,total,c){
   var w=total?Math.round(x*100/total):0;
   return '<div class="progbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+x+'" style="--c:'+(c||"var(--accent)")+'"><i style="width:'+w+'%"></i></div>';
 }
+/* Avance del curso entero: una casilla por lección, con el color de su módulo. */
+function mapaCurso(comp){
+  return '<div class="mapa" role="progressbar" aria-label="Lecciones completas" aria-valuemin="0" aria-valuemax="'+LIST.length+'" aria-valuenow="'+comp+'">'+DATA.modulos.map(function(m,mi){
+    return '<span style="--c:'+color(mi)+';--n:'+m.lecciones.length+'">'+m.lecciones.map(function(l){
+      var k=marcas(m.id+"/"+l.id), n=avail(m.id+"/"+l.id)?k.filter(Boolean).length:0;
+      return '<i data-n="'+n+'"></i>';
+    }).join("")+'</span>';
+  }).join("")+'</div>';
+}
 var PARTES=[["teoria","Teoría"],["practica","Práctica"],["test","Test"]];
 function dots3(id){
   var k=marcas(id);
@@ -174,9 +183,9 @@ function vistaIndice(){
   var due=vencidas().length, empezado=Object.keys(state.teoria).length||Object.keys(state.notas).length;
   var h='<div class="hero"><p class="eyebrow">Curso en español</p><h1>Seguridad y gobernanza de la IA</h1>'+
     '<p class="sub">Riesgo, robustez, monitorización, alineamiento y gobernanza, con fórmulas, ejercicios y tests que se corrigen solos.</p></div>'+
-    '<div class="total"><p><b>'+comp+' de '+LIST.length+'</b> lecciones completas (teoría, práctica y test aprobado). Disponibles ahora: '+disp+'.</p>'+barra(comp,LIST.length)+
+    '<div class="total"><p><b>'+comp+' de '+LIST.length+'</b> lecciones completas (teoría, práctica y test aprobado). Disponibles ahora: '+disp+'.</p>'+mapaCurso(comp)+
     '<div class="actions">'+(sig?'<a class="btn primary" href="#/'+sig.id+'">'+(empezado?"Continuar: ":"Empezar: ")+esc(sig.l.titulo)+'</a>':"")+
-    '<a class="btn" href="#/repaso">Repaso'+(due?" ("+due+" por hacer)":"")+'</a></div></div>';
+    '<a class="btn" href="#/repaso">Repaso'+(due?" ("+due+" por hacer)":"")+'</a></div></div><div class="modulos">';
   DATA.modulos.forEach(function(m,mi){
     var r=resumenModulo(mi);
     h+='<section class="modulo" style="--c:'+color(mi)+'"><span class="mn">Módulo '+num2(m.id)+'</span><h2>'+esc(m.titulo)+'</h2>'+
@@ -184,11 +193,11 @@ function vistaIndice(){
     m.lecciones.forEach(function(l){
       var id=m.id+"/"+l.id;
       h+='<li><span class="t">'+(avail(id)?'<a href="#/'+id+'">'+esc(l.titulo)+'</a>':'<span class="off">'+esc(l.titulo)+'</span>')+
-        '</span><span class="chips"><span class="chip">'+l.minutos+' min</span>'+(l.notebook?'<span class="chip">notebook</span>':"")+chipsLeccion(id)+'</span></li>';
+        '</span><span class="chips"><span class="min">'+l.minutos+' min</span>'+(l.notebook?'<span class="chip">notebook</span>':"")+chipsLeccion(id)+'</span></li>';
     });
     h+='</ul></section>';
   });
-  return h+'<footer class="end">Progreso guardado en este navegador; expórtalo desde Progreso para tener copia.</footer>';
+  return h+'</div><footer class="end">Progreso guardado en este navegador; expórtalo desde Progreso para tener copia.</footer>';
 }
 function hrefParte(id,k){return "#/"+id+(k==="teoria"?"":"/"+k)}
 function pagerLecciones(it){
@@ -257,14 +266,14 @@ function vistaProgreso(){
   var media=mediaNotas(LIST.map(function(i){return i.id}));
   var h='<div class="hero"><p class="eyebrow">Tu avance</p><h1 tabindex="-1">Progreso</h1></div>'+
     '<div class="cajas"><div><b>'+comp+' de '+LIST.length+'</b><small>lecciones completas</small></div><div><b>'+Object.keys(dias).length+'</b><small>días de estudio</small></div><div><b>'+(media==null?"-":pct(media))+'</b><small>nota media (mejor)</small></div></div>'+
-    '<h2>Por módulo</h2><div class="tw"><table><thead><tr><th>Módulo</th><th>Completas</th><th>Teoría</th><th>Práctica</th><th>Test</th><th>Nota media</th></tr></thead><tbody>';
+    '<h2>Por módulo</h2><div class="tw pormod"><table><thead><tr><th>Módulo</th><th>Completas</th><th>Teoría</th><th>Práctica</th><th>Test</th><th>Nota media</th></tr></thead><tbody>';
   DATA.modulos.forEach(function(m,mi){
     var r=resumenModulo(mi), nm=mediaNotas(m.lecciones.map(function(l){return m.id+"/"+l.id}));
-    h+='<tr><td>'+num2(m.id)+'. '+esc(m.titulo)+'</td><td>'+r.c+'/'+r.tot+'</td><td>'+r.t+'</td><td>'+r.p+'</td><td>'+r.q+'</td><td>'+(nm==null?"-":pct(nm))+'</td></tr>';
+    h+='<tr style="--c:'+color(mi)+';--f:'+(r.tot?r.c/r.tot:0)+'"><td>'+num2(m.id)+'. '+esc(m.titulo)+'</td><td data-t="Completas">'+r.c+'/'+r.tot+'</td><td data-t="Teoría">'+r.t+'</td><td data-t="Práctica">'+r.p+'</td><td data-t="Test">'+r.q+'</td><td data-t="Nota media">'+(nm==null?"-":pct(nm))+'</td></tr>';
   });
   h+='</tbody></table></div><h2>Diario</h2>'+vistaDiario();
   var cnt=[0,0,0,0,0]; Object.keys(state.leitner).forEach(function(k){var c=state.leitner[k].caja; if(c>=1&&c<=5) cnt[c-1]++});
-  h+='<h2>Cajas de repaso</h2><p class="sub">Cada pregunta contestada sube de caja si aciertas y vuelve a la 1 si fallas. Toca repasarla a los 0, 1, 3, 7 y 14 días.</p><div class="cajas">'+
+  h+='<h2>Cajas de repaso</h2><p class="sub">Cada pregunta contestada sube de caja si aciertas y vuelve a la 1 si fallas. Toca repasarla a los 0, 1, 3, 7 y 14 días.</p><div class="cajas cinco">'+
     cnt.map(function(c,i){return '<div><b>'+c+'</b><small>caja '+(i+1)+'</small></div>'}).join("")+'</div>'+
     '<h2>Registro</h2><p class="sub">El almacenamiento del navegador puede vaciarse: exporta el registro de vez en cuando.</p>'+
     '<p class="acc"><a class="btn primary" href="#/repaso">Ir al repaso ('+vencidas().length+' por hacer)</a> '+
@@ -378,7 +387,7 @@ function evaluar(q,r){
 function montarPreguntas(cont,items,modo){
   var repaso=modo==="repaso", res={}, hechas=0, total=items.length;
   var cab=repaso?"":'<p class="sub" style="margin-bottom:1rem">Cada pregunta se corrige con su botón. Al comprobarlas todas verás la nota.</p>';
-  cont.innerHTML=cab+'<p class="chip" data-cnt>0 de '+total+' comprobadas</p><div style="margin-top:1rem">'+
+  cont.innerHTML=cab+'<div class="cuenta"><p data-cnt>0 de '+total+' comprobadas</p>'+barra(0,total)+'</div><div>'+
     items.map(function(it,n){return htmlPregunta(it,n,repaso)}).join("")+'</div><div class="final"></div>';
   typeset(cont);
   function comprobar(card){
@@ -399,6 +408,7 @@ function montarPreguntas(cont,items,modo){
     typeset(fb);
     leitner(it.lid,q.id,ev.ok);
     $("[data-cnt]",cont).textContent=hechas+" de "+total+" comprobadas";
+    var pb=$(".cuenta .progbar",cont); if(pb){pb.setAttribute("aria-valuenow",hechas); pb.firstChild.style.width=hechas*100/total+"%"}
     if(hechas===total) terminar();
   }
   function terminar(){
