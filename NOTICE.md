@@ -92,4 +92,9 @@ completo en [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt).
   todo de los módulos 4 a 6, citan sus fichas, y la etiqueta «Atlas» de cada lección lleva a él.
   No depende de ningún producto comercial: sus ejemplos son sintéticos. La carcasa usa su hoja
   de estilos (`diseno/`).
+- **IBM Plex** (Sans, Sans Condensed y Mono): © 2017 IBM Corp., con el nombre reservado
+  «Plex», bajo SIL Open Font License 1.1 ([`LICENSES/OFL-1.1-IBM-Plex.txt`](LICENSES/OFL-1.1-IBM-Plex.txt)).
+  Los ficheros de `app/plex/` salen sin modificar de los paquetes oficiales `@ibm/plex-sans`
+  2.0.0, `@ibm/plex-sans-condensed` 3.0.0 y `@ibm/plex-mono` 2.5.0, y van incrustados en
+  `docs/index.html`.
 - **KaTeX** (MIT) se carga desde cdnjs para pintar las fórmulas. No se incluye aquí.

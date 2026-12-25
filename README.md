@@ -103,7 +103,7 @@ Playwright (`pip install playwright` y `playwright install chromium`).
 ### Estructura
 
 ```
-app/          carcasa: shell.html, app.css, app.js
+app/          carcasa: shell.html, app.css, app.js y la letra (plex/)
 contenido/    modulos.json (índice) y mNN/lNN.html + lNN.test.json
 widgets/      un simulador por fichero
 notebooks/    notebooks adaptados al español
@@ -128,6 +128,7 @@ ambos del Center for AI Safety. CAIS no respalda este curso ni tiene relación c
 | Material de CAIS en lecciones y notebooks | Permiso de CAIS. No se sublicencia |
 | Texto propio del curso | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) |
 | Código propio (`widgets/`, `app/`, `build/`, `diseno/`) | MIT |
+| Letra IBM Plex (`app/plex/`) | SIL Open Font License 1.1 (IBM Corp.) |
 | Código de terceros en notebooks | Su licencia: MIT (Stanford CS231n) y Apache-2.0 (hendrycks/outlier-exposure) |
 
 Texto completo en [`LICENSE`](LICENSE). Permiso de CAIS y avisos de terceros en

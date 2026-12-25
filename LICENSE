@@ -34,7 +34,9 @@ Texto legal: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es
 ---------------------
 
 El código propio se publica bajo la licencia MIT, cuyo texto sigue. Incluye
-widgets/, app/, build/ y diseno/, y el código propio de los notebooks.
+widgets/, app/, build/ y diseno/, y el código propio de los notebooks. No incluye
+la letra IBM Plex de app/plex/, que lleva SIL Open Font License 1.1
+(LICENSES/OFL-1.1-IBM-Plex.txt).
 
 MIT License
 

@@ -27,7 +27,7 @@ function preguntas(id){
   var t=d.test; if(!Array.isArray(t)) t=t.preguntas||t.questions||[];
   return t.filter(function(q){return q&&q.id!=null});
 }
-function color(mi){return "var(--m"+(mi%9)+")"}
+function color(mi){return "var(--m"+(mi%13)+")"}
 
 /* ---------- progreso v2 (localStorage con respaldo en memoria) ---------- */
 function vacio(){return {teoria:{},practica:{},notas:{},leitner:{},diario:[],tema:"auto"}}
@@ -264,17 +264,18 @@ function vistaProgreso(){
   var comp=LIST.filter(function(i){return completa(i.id)}).length, dias={};
   state.diario.forEach(function(e){dias[diaClave(e.t)]=1});
   var media=mediaNotas(LIST.map(function(i){return i.id}));
-  var h='<div class="hero"><p class="eyebrow">Tu avance</p><h1 tabindex="-1">Progreso</h1></div>'+
+  var h='<div class="hero"><p class="eyebrow">Tu avance</p><h1 tabindex="-1">Progreso</h1></div><div class="solo-movil">'+mapaCurso(comp)+'</div>'+
     '<div class="cajas"><div><b>'+comp+' de '+LIST.length+'</b><small>lecciones completas</small></div><div><b>'+Object.keys(dias).length+'</b><small>días de estudio</small></div><div><b>'+(media==null?"-":pct(media))+'</b><small>nota media (mejor)</small></div></div>'+
     '<h2>Por módulo</h2><div class="tw pormod"><table><thead><tr><th>Módulo</th><th>Completas</th><th>Teoría</th><th>Práctica</th><th>Test</th><th>Nota media</th></tr></thead><tbody>';
   DATA.modulos.forEach(function(m,mi){
     var r=resumenModulo(mi), nm=mediaNotas(m.lecciones.map(function(l){return m.id+"/"+l.id}));
-    h+='<tr style="--c:'+color(mi)+';--f:'+(r.tot?r.c/r.tot:0)+'"><td>'+num2(m.id)+'. '+esc(m.titulo)+'</td><td data-t="Completas">'+r.c+'/'+r.tot+'</td><td data-t="Teoría">'+r.t+'</td><td data-t="Práctica">'+r.p+'</td><td data-t="Test">'+r.q+'</td><td data-t="Nota media">'+(nm==null?"-":pct(nm))+'</td></tr>';
+    var v=function(x,t){return ' style="--v:'+(t?x/t:0)+'"'};
+    h+='<tr style="--c:'+color(mi)+';--f:'+(r.tot?r.c/r.tot:0)+'"><td>'+num2(m.id)+'. '+esc(m.titulo)+'</td><td data-t="Completas">'+r.c+'/'+r.tot+'</td><td data-t="Teoría"'+v(r.t,r.tot)+'>'+r.t+'</td><td data-t="Práctica"'+v(r.p,r.tot)+'>'+r.p+'</td><td data-t="Test"'+v(r.q,r.tot)+'>'+r.q+'</td><td data-t="Nota media"'+v(nm||0,100)+'>'+(nm==null?"-":pct(nm))+'</td></tr>';
   });
   h+='</tbody></table></div><h2>Diario</h2>'+vistaDiario();
   var cnt=[0,0,0,0,0]; Object.keys(state.leitner).forEach(function(k){var c=state.leitner[k].caja; if(c>=1&&c<=5) cnt[c-1]++});
   h+='<h2>Cajas de repaso</h2><p class="sub">Cada pregunta contestada sube de caja si aciertas y vuelve a la 1 si fallas. Toca repasarla a los 0, 1, 3, 7 y 14 días.</p><div class="cajas cinco">'+
-    cnt.map(function(c,i){return '<div><b>'+c+'</b><small>caja '+(i+1)+'</small></div>'}).join("")+'</div>'+
+    cnt.map(function(c,i){return '<div style="--v:'+c/Math.max(1,Math.max.apply(null,cnt))+'"><b>'+c+'</b><small>caja '+(i+1)+'</small></div>'}).join("")+'</div>'+
     '<h2>Registro</h2><p class="sub">El almacenamiento del navegador puede vaciarse: exporta el registro de vez en cuando.</p>'+
     '<p class="acc"><a class="btn primary" href="#/repaso">Ir al repaso ('+vencidas().length+' por hacer)</a> '+
     '<button type="button" class="btn" id="exportar">Exportar registro</button> <button type="button" class="btn" id="importar">Importar registro</button> '+

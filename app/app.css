@@ -1,13 +1,18 @@
-/* Carcasa del curso. Tokens y componentes derivados de diseno/atlas-referencia.css. */
+/* Carcasa del curso. Componentes derivados de diseno/atlas-referencia.css.
+   Color: paleta del martín pescador (azules, naranja, melocotón y liquen). Los 13 módulos
+   llevan 13 colores: separación mínima 8 entre todos y 20 entre vecinos (OKLab x 100, los
+   vecinos también con daltonismo). Letra: IBM Plex, incrustada por build/construir.py. */
 :root{
-  --ground:#F5F4F9; --surface:#FFFFFF; --ink:#1C1A26; --muted:#5C5770; --faint:#6F6A83;
-  --rule:#E1DDEC; --rule-strong:#C9C3DB;
-  --accent:#5B45B8; --accent-soft:#ECE8FA; --accent-ink:#3E2E8A;
-  --ex:#0E6A5E; --ex-bg:#E5F2EF; --ex-rule:#B7DCD3;
-  --trap:#8A4A00; --trap-bg:#FBF0E1; --trap-rule:#EDD2A9;
-  --bad:#A32A45; --bad-bg:#FBE8EC; --bad-rule:#EBB9C4;
-  --say-bg:#F0EDF8; --code-bg:#EEECF4;
-  --m0:#5B45B8; --m1:#B03A5B; --m2:#1F6FB2; --m3:#B8661E; --m4:#2E8A5A; --m5:#7A3FA8; --m6:#4E5D6C; --m7:#0E7C86; --m8:#6B5E2E;
+  --ground:#FBFAF6; --surface:#FFFFFF; --ink:#211F2B; --muted:#5F5C6C; --faint:#6B6878;
+  --rule:#DEDCE2; --rule-strong:#BFC4CE;
+  --accent:#0960A0; --accent-soft:#DDEDF9; --accent-ink:#023453;
+  --ex:#0D4D18; --ex-bg:#E8F3E4; --ex-rule:#B3D3AA;
+  --trap:#A65200; --trap-bg:#FFF0E2; --trap-rule:#F9C89A;
+  --bad:#982A45; --bad-bg:#FBE8EC; --bad-rule:#EBB9C4;
+  --say-bg:#EAF2F9; --code-bg:#ECEFF3;
+  --violeta:#5B45B8; --violeta-soft:#ECE8FA; --violeta-ink:#3E2E8A;
+  --barra:#023453; --barra-txt:#FFFFFF; --barra-2:#B9DCFE; --barra-ac:#FFB068;
+  --m0:#0960A0; --m1:#DA4200; --m2:#023453; --m3:#4C7A9D; --m4:#812000; --m5:#2D92FA; --m6:#F9602E; --m7:#004F6A; --m8:#1799C8; --m9:#C3782C; --m10:#4E4A00; --m11:#0074D6; --m12:#A86003;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --cond:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
@@ -16,26 +21,28 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --ground:#13121A; --surface:#1B1924; --ink:#ECEAF4; --muted:#A9A3BD; --faint:#8F89A3;
-    --rule:#2C2939; --rule-strong:#3D384F;
-    --accent:#A796F4; --accent-soft:#262040; --accent-ink:#C9BEFF;
-    --ex:#7FD3C5; --ex-bg:#132B27; --ex-rule:#23463F;
-    --trap:#F2B866; --trap-bg:#2E2212; --trap-rule:#4A3717;
-    --bad:#F2909F; --bad-bg:#33161D; --bad-rule:#5A2733;
-    --say-bg:#221E33; --code-bg:#24212F;
-    --m0:#A796F4; --m1:#EE7F9C; --m2:#79B4EA; --m3:#EFA461; --m4:#76CFA0; --m5:#C593EE; --m6:#A3B2C2; --m7:#5CCAD3; --m8:#CDBB7A;
+    --ground:#211F2B; --surface:#2A2835; --ink:#F1EFF5; --muted:#B7B3C4; --faint:#A8A4B6;
+    --rule:#3B3947; --rule-strong:#565366;
+    --accent:#5ECEFF; --accent-soft:#1C3B50; --accent-ink:#A6E2FF;
+    --ex:#7DBB55; --ex-bg:#22382A; --ex-rule:#41644A;
+    --trap:#FFC899; --trap-bg:#40301F; --trap-rule:#6B4C2C;
+    --bad:#F28798; --bad-bg:#432530; --bad-rule:#6E3546;
+    --say-bg:#233645; --code-bg:#343240;
+    --violeta:#A796F4; --violeta-soft:#35305A; --violeta-ink:#C9BEFF;
+    --m0:#5ECEFF; --m1:#FFB068; --m2:#2D92FA; --m3:#C3782C; --m4:#E1DD7C; --m5:#7CAAD0; --m6:#F9602E; --m7:#FFCCA1; --m8:#5BA8FF; --m9:#DD9148; --m10:#B9DCFE; --m11:#1799C8; --m12:#C7C362;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --ground:#13121A; --surface:#1B1924; --ink:#ECEAF4; --muted:#A9A3BD; --faint:#8F89A3;
-  --rule:#2C2939; --rule-strong:#3D384F;
-  --accent:#A796F4; --accent-soft:#262040; --accent-ink:#C9BEFF;
-  --ex:#7FD3C5; --ex-bg:#132B27; --ex-rule:#23463F;
-  --trap:#F2B866; --trap-bg:#2E2212; --trap-rule:#4A3717;
-  --bad:#F2909F; --bad-bg:#33161D; --bad-rule:#5A2733;
-  --say-bg:#221E33; --code-bg:#24212F;
-  --m0:#A796F4; --m1:#EE7F9C; --m2:#79B4EA; --m3:#EFA461; --m4:#76CFA0; --m5:#C593EE; --m6:#A3B2C2; --m7:#5CCAD3; --m8:#CDBB7A;
+  --ground:#211F2B; --surface:#2A2835; --ink:#F1EFF5; --muted:#B7B3C4; --faint:#A8A4B6;
+  --rule:#3B3947; --rule-strong:#565366;
+  --accent:#5ECEFF; --accent-soft:#1C3B50; --accent-ink:#A6E2FF;
+  --ex:#7DBB55; --ex-bg:#22382A; --ex-rule:#41644A;
+  --trap:#FFC899; --trap-bg:#40301F; --trap-rule:#6B4C2C;
+  --bad:#F28798; --bad-bg:#432530; --bad-rule:#6E3546;
+  --say-bg:#233645; --code-bg:#343240;
+  --violeta:#A796F4; --violeta-soft:#35305A; --violeta-ink:#C9BEFF;
+  --m0:#5ECEFF; --m1:#FFB068; --m2:#2D92FA; --m3:#C3782C; --m4:#E1DD7C; --m5:#7CAAD0; --m6:#F9602E; --m7:#FFCCA1; --m8:#5BA8FF; --m9:#DD9148; --m10:#B9DCFE; --m11:#1799C8; --m12:#C7C362;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
@@ -146,7 +153,7 @@ td{font-variant-numeric:tabular-nums}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
 dl.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:0 0 1.1rem}
 dl.facts > div{background:var(--ground);padding:.55rem .7rem}
-dl.facts dt{font:600 .66rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:.25rem}
+dl.facts dt{font:600 .66rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
 dl.facts dd{margin:0;font-size:.9rem;line-height:1.4}
 .label{font:600 .68rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .45rem}
 .example,.trap,.resumen,.objetivos,.ejercicio{border-radius:8px;padding:.8rem 1rem;margin:0 0 .9rem;font-size:.95rem}
@@ -389,16 +396,42 @@ main:has(.modulos) .hero{border-bottom:0;padding-bottom:0;margin-bottom:1.5rem}
   .cajas div{padding:.65rem .7rem}
   .cajas b{font-size:1.5rem}
   .cajas small{font-size:.66rem;overflow-wrap:normal}
-  .cajas.cinco div{padding:.55rem .3rem;text-align:center}
-  /* Seis columnas no caben: cada módulo pasa a dos líneas con sus rótulos. */
+  /* Cajas de repaso: una columna por caja, con la altura de sus preguntas. */
+  .cajas.cinco{align-items:end;gap:.4rem;border-bottom:1px solid var(--rule);padding-bottom:.6rem}
+  .cajas.cinco div{padding:0;border:0;background:none;text-align:center;display:flex;flex-direction:column}
+  .cajas.cinco b::after{content:"";display:block;height:calc(3px + 4.5rem*var(--v));margin-top:.2rem;border-radius:4px 4px 0 0;background:var(--accent)}
+  /* Por módulo: seis columnas no caben. Barra grande de lecciones completas y cuatro pequeñas. */
   .pormod table{min-width:0;display:block}
   .pormod thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .pormod tbody{display:block}
-  .pormod tr{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:.35rem .5rem;padding:.7rem .9rem .75rem 1.1rem;border-bottom:1px solid var(--rule);box-shadow:inset 4px 0 0 var(--c)}
+  .pormod tr{--pista:color-mix(in srgb,var(--c) 20%,var(--surface));display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem .7rem;padding:.9rem 1rem 1rem 1.15rem;border-bottom:1px solid var(--rule);box-shadow:inset 4px 0 0 var(--c)}
   .pormod tr:last-child{border-bottom:0}
-  .pormod td,.pormod td:nth-child(2){display:block;padding:0;border:0;min-width:0;background:none;text-align:left!important}
-  .pormod td:first-child{grid-column:1/-1;padding:0;box-shadow:none;font-size:1rem}
-  .pormod td[data-t]::before{content:attr(data-t);display:block;font:500 .68rem/1.3 var(--mono);color:var(--muted)}
+  .pormod td,.pormod td:nth-child(2){display:block;padding:0;border:0;min-width:0;background:none;text-align:left!important;order:3}
+  .pormod td:first-child{grid-column:1/4;padding:0;box-shadow:none;font:600 1.08rem/1.25 var(--cond);order:1}
+  .pormod td:nth-child(2){order:1;align-self:end;text-align:right!important;font:700 1.15rem/1.2 var(--cond)}
+  .pormod tr::after{content:"";order:2;grid-column:1/-1;height:.8rem;border-radius:4px;background:linear-gradient(var(--c),var(--c)) 0/calc(100%*var(--f)) 100% no-repeat,var(--pista)}
+  .pormod td:nth-child(n+3){font-weight:600;line-height:1.35;padding-bottom:.55rem;background:linear-gradient(var(--c),var(--c)) 0 100%/calc(100%*var(--v)) .3rem no-repeat,linear-gradient(var(--pista),var(--pista)) 0 100%/100% .3rem no-repeat}
+  .pormod td:nth-child(n+3)::before{content:attr(data-t);display:block;font:500 .7rem/1.3 var(--mono);color:var(--muted);white-space:nowrap}
 }
+@media (min-width:561px){.solo-movil{display:none}}
 /* Rótulos con el color del módulo: un poco de tinta para llegar a contraste AA. */
-.modulo .mn,.eyebrow{color:color-mix(in srgb,var(--c,var(--accent)) 84%,var(--ink))}
+.modulo .mn,.eyebrow{color:color-mix(in srgb,var(--c,var(--accent)) 66%,var(--ink))}
+
+/* El texto de estas cuatro piezas dice «violeta» (y su pareja, «ámbar»): conservan ese color. */
+[data-widget="m04-l01-ataque"],[data-widget="m05-l02-auroc"],[data-widget="m05-l05-envenenamiento"],svg[aria-labelledby="da-t da-d"]{--accent:var(--violeta);--accent-soft:var(--violeta-soft);--accent-ink:var(--violeta-ink)}
+
+/* Leyenda «Rojo» y «Azul» del mapa de saliencia: mismos colores, legibles también en oscuro. */
+[data-widget="m05-l04-saliencia"] .w-leg b.r{color:color-mix(in srgb,#C0392B 55%,var(--ink))!important}
+[data-widget="m05-l04-saliencia"] .w-leg b.a{color:color-mix(in srgb,#2C6FC2 60%,var(--ink))!important}
+
+/* ---------- martín pescador: barra superior azul noche ---------- */
+.topbar{background:var(--barra);backdrop-filter:none;border-bottom:0}
+.topbar .brand{color:var(--barra-txt)}
+.topbar .brand span{color:var(--barra-ac)}
+.topnav a{color:var(--barra-2)}
+.topnav a:hover{background:rgba(255,255,255,.12);color:var(--barra-txt)}
+.topnav a[aria-current="page"]{color:var(--barra-txt);background:rgba(255,255,255,.12);box-shadow:inset 0 -3px 0 var(--barra-ac)}
+.topbar .tocbtn,.topbar .theme select{background:transparent;color:var(--barra-txt);border-color:#5C86A3}
+.topbar .tocbtn:hover,.topbar .theme select:hover{border-color:var(--barra-ac)}
+.topbar .theme option{background:var(--surface);color:var(--ink)}
+.topbar :focus-visible{outline-color:var(--barra-ac)}

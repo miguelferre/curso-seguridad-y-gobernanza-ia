@@ -9,6 +9,7 @@ Uso:
 como la leccion ID sin tocar contenido/. Sirve para probar. Se puede repetir.
 """
 import argparse
+import base64
 import json
 import re
 import shutil
@@ -30,6 +31,29 @@ LOCALES = re.compile(r'[A-Z]:\\Users\\|href="(?:\.\./|file:|https?://(?:127\.0\.
 
 def leer(ruta):
     return Path(ruta).read_text(encoding="utf-8")
+
+
+# IBM Plex (OFL 1.1, LICENSES/OFL-1.1-IBM-Plex.txt): ficheros sin modificar de los paquetes
+# oficiales @ibm/plex-*. Se incrustan para que el curso siga siendo un único fichero.
+FAMILIAS = {"IBMPlexSans": "IBM Plex Sans", "IBMPlexSansCondensed": "IBM Plex Sans Condensed", "IBMPlexMono": "IBM Plex Mono"}
+PESOS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700, "Italic": 400}
+RANGOS = {
+    "Latin1": "U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+FB01-FB02",
+    "Greek": "U+037E,U+0386-038A,U+038C,U+038E-03A1,U+03A3-03CE",
+    "Pi": "U+2015-2016,U+202F,U+2070,U+2074-2079,U+2080-2089,U+2190-2199,U+221A,U+221E,U+2248,U+2260,U+2264-2265,U+2713",
+}
+
+
+def fuentes():
+    reglas = ['/*! IBM Plex, (c) 2017 IBM Corp., con nombre reservado "Plex". SIL Open Font License 1.1: https://openfontlicense.org */']
+    for f in sorted((RAIZ / "app" / "plex").glob("*.woff2")):
+        familia, peso, trozo = f.stem.split("-")
+        datos = base64.b64encode(f.read_bytes()).decode("ascii")
+        reglas.append(
+            f'@font-face{{font-family:"{FAMILIAS[familia]}";font-style:{"italic" if peso == "Italic" else "normal"};'
+            f'font-weight:{PESOS[peso]};font-display:swap;src:url(data:font/woff2;base64,{datos}) format("woff2");unicode-range:{RANGOS[trozo]}}}'
+        )
+    return "\n".join(reglas) + "\n"
 
 
 def json_seguro(obj):
@@ -143,7 +167,7 @@ def main():
         if not any(wid in txt for txt in texto_widgets.values()):
             avisos.append(f"widget '{wid}' usado en una leccion pero sin fichero en widgets/")
 
-    css = leer(RAIZ / "app" / "app.css").replace("</style", "<\\/style")
+    css = fuentes() + leer(RAIZ / "app" / "app.css").replace("</style", "<\\/style")
     app = leer(RAIZ / "app" / "app.js").replace("</script", "<\\/script")
     bloques_w = "\n".join(
         f"<script>/* widget: {n} */\n{txt.replace('</script', '<\\/script')}\n</script>"
